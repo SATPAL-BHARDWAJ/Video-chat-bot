@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [Docs — tech stack corrections] — 2026-06-03
+
+- Removed incorrect Plyr reference from README, PROJECT_BIBLE, CLAUDE.md, PRD (widget uses plain HTML5 `<video>` API only).
+- Corrected README tech stack: PostgreSQL → MySQL 8.0+; added version numbers (Laravel 13, Filament 4, Preact 10, Vite 6).
+- PROJECT_BIBLE §9: expanded tech stack table with versions, Livewire 3, build tooling row.
+- PROJECT_BIBLE §11: added Status column (M1–M4 Done, M5 Not started, M6 Planned).
+- CLAUDE.md: added Vite 6 / Tailwind CSS 4 build row; added M6 milestone; marked OQ-2 resolved.
+- PRD.md: updated data model to match implemented schema (display_mode, video_path, video_duration_seconds, answer_end_timestamp_seconds, corrected events enum); added M6; marked OQ-2 resolved.
+
+---
+
 ## [FAQ panel always visible] — 2026-05-22
 
 - FAQ panel no longer hides after a user taps a question or clicks "Continue Playing" — it stays visible for the rest of the session once a pause point is first reached.

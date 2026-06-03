@@ -32,4 +32,4 @@ See [docs/runbook/setup-local.md](docs/runbook/setup-local.md) for local develop
 
 ## Tech Stack
 
-Laravel · Filament · PostgreSQL · Preact · Cloudflare R2 · Cloudflare CDN
+Laravel 13 · Filament 4 · MySQL 8.0+ · Preact 10 · Vite 6 · Cloudflare R2 · Cloudflare CDN

@@ -36,12 +36,13 @@ Rewire Video Bot is an embeddable `<script>` widget that pauses a marketing vide
 
 | Layer | Technology |
 |---|---|
-| Widget | Preact + Shadow DOM, HTML5 `<video>` / Plyr, single bundle ≤50 KB gzipped |
-| Backend | Laravel (PHP) — API + auth |
-| Admin Dashboard | Filament (Laravel) |
+| Widget | Preact 10 + Shadow DOM, HTML5 `<video>` API, single IIFE bundle ≤50 KB gzipped |
+| Backend | Laravel 13 (PHP 8.3+) — API + auth |
+| Admin Dashboard | Filament 4 + Livewire 3 (Laravel) |
 | Database | MySQL 8.0+ |
-| Storage | Cloudflare R2 (video files) |
+| Storage | Cloudflare R2 (video files); local disk in dev |
 | CDN | Cloudflare (widget bundle + config endpoint) |
+| Build | Vite 6 + Tailwind CSS 4 (dashboard); Vite 6 + @preact/preset-vite (widget) |
 
 ---
 
@@ -83,6 +84,7 @@ Refer to [PROJECT_BIBLE.md](PROJECT_BIBLE.md) §3 for the authoritative non-goal
 | M3 | Dashboard — editors, embed snippet generator | **Done** |
 | M4 | Analytics — event ingestion + per-project view | **Done** |
 | M5 | Pilot — 3–4 client sites, collect data | Not started |
+| M6 | Multi-video projects — multiple videos per project, cross-video FAQ answers | Planned |
 
 Update this table when milestone status changes.
 
@@ -91,5 +93,5 @@ Update this table when milestone status changes.
 ## Open Questions (from PRD)
 
 1. Self-hosted video only for MVP, or also YouTube/Vimeo from day one?
-2. Post-answer default: continue playing, or return to pause menu?
+2. ~~Post-answer default: continue playing, or return to pause menu?~~ **Resolved: configurable per project; default `return_to_pause`.**
 3. GDPR/consent considerations for analytics session tracking?

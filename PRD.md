@@ -3,7 +3,7 @@
 **Product:** Rewire Video Bot
 **Owner:** Rewire Next Innovations
 **Status:** Draft v1 — MVP scope
-**Last updated:** 22 May 2026
+**Last updated:** 2026-06-03
 
 ---
 
@@ -78,10 +78,10 @@ Visitors rarely watch marketing videos to the end. They have one or two specific
 ## 7. Data model (MVP)
 
 - **users** — id, email, password_hash, created_at.
-- **projects** — id, user_id, title, video_url, accent_color, post_answer_behavior (`continue` | `return_to_pause`), created_at.
+- **projects** — id, user_id, title, video_url, video_path, accent_color, post_answer_behavior (`continue` | `return_to_pause`), display_mode (`inline` | `chatbot`, default `inline`), video_duration_seconds (nullable), created_at.
 - **pause_points** — id, project_id, timestamp_seconds, sort_order.
-- **faqs** — id, pause_point_id, question_text, answer_timestamp_seconds, sort_order.
-- **events** — id, project_id, type (`view` | `pause_reached` | `faq_tap` | `complete`), faq_id (nullable), session_id, created_at.
+- **faqs** — id, pause_point_id, question_text, answer_timestamp_seconds, answer_end_timestamp_seconds (nullable), sort_order.
+- **events** — id, project_id, type (`view` | `pause_reached` | `faq_tap` | `answer_complete` | `video_complete`), faq_id (nullable), session_id, created_at.
 
 ## 8. Analytics events
 
@@ -89,10 +89,11 @@ The widget posts these to `/api/events`: `view` (load), `pause_reached`, `faq_ta
 
 ## 9. Tech stack
 
-- **Widget:** Preact + Shadow DOM, HTML5 video / Plyr, bundled to a single file served via CDN.
-- **Backend:** Laravel (API, auth, dashboard via Filament).
-- **Database:** MySQL 8.0+.
+- **Widget:** Preact 10 + Shadow DOM, HTML5 `<video>` API (no Plyr), single IIFE bundle served via CDN (7.37 KB gzipped).
+- **Backend:** Laravel 13 / PHP 8.3+ (API, auth, dashboard via Filament 4 + Livewire 3).
+- **Database:** MySQL 8.0+ (InnoDB ROW_FORMAT=DYNAMIC).
 - **Storage/CDN:** Cloudflare R2 for video files, Cloudflare CDN for the widget bundle and config endpoint.
+- **Build tooling:** Vite 6 + Tailwind CSS 4 (dashboard); Vite 6 + @preact/preset-vite (widget).
 
 ## 10. Success metrics
 
@@ -102,16 +103,17 @@ The widget posts these to `/api/events`: `view` (load), `pause_reached`, `faq_ta
 
 ## 11. Milestones
 
-1. **M1 — Backend skeleton:** auth, project/pause/FAQ CRUD, config endpoint.
-2. **M2 — Embed widget:** Shadow DOM player, pause/overlay/seek logic, config fetch, fallback.
-3. **M3 — Dashboard:** project + pause-point + FAQ editors, embed snippet generator.
-4. **M4 — Analytics:** event ingestion + per-project dashboard.
-5. **M5 — Pilot:** deploy on 3–4 client sites, collect engagement data, decide on AI tier.
+1. **M1 — Backend skeleton** ✓ Done: auth, project/pause/FAQ CRUD, config endpoint.
+2. **M2 — Embed widget** ✓ Done: Shadow DOM player, pause/overlay/seek logic, config fetch, fallback.
+3. **M3 — Dashboard** ✓ Done: project + pause-point + FAQ editors, embed snippet generator.
+4. **M4 — Analytics** ✓ Done: event ingestion + per-project dashboard.
+5. **M5 — Pilot** (not started): deploy on 3–4 client sites, collect engagement data, decide on AI tier.
+6. **M6 — Multi-video projects** (planned): multiple videos per project; FAQs can answer across videos; player switches video src + seeks on tap.
 
 ## 12. Open questions
 
 - Self-hosted video only for MVP, or support YouTube/Vimeo from day one?
-- Post-answer default behaviour — continue playing or jump back to the pause menu?
+- ~~Post-answer default behaviour — continue playing or jump back to the pause menu?~~ **Resolved: configurable per project; default `return_to_pause`.**
 - Do we need a visitor session/consent consideration for analytics under GDPR-style rules?
 
 ## 13. Future (post-MVP)

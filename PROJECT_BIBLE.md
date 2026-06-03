@@ -5,7 +5,7 @@
 **Product:** Rewire Video Bot
 **Owner:** Rewire Next Innovations
 **Status:** MVP — in progress
-**Last updated:** 2026-05-22
+**Last updated:** 2026-06-03
 
 ---
 
@@ -148,12 +148,13 @@ These events determine whether to build the AI tier.
 
 | Layer | Technology | Notes |
 |---|---|---|
-| Widget | Preact + Shadow DOM | HTML5 `<video>` / Plyr; single file via CDN |
-| Backend | Laravel (PHP) | API, auth, business logic |
-| Admin Dashboard | Filament (Laravel package) | Rapid admin UI |
-| Database | MySQL 8.0+ | Standard relational DB; sufficient for MVP |
-| Storage | Cloudflare R2 | Video file uploads |
+| Widget | Preact 10 + Shadow DOM | HTML5 `<video>` API only; single IIFE bundle via CDN |
+| Backend | Laravel 13 (PHP 8.3+) | API, auth, business logic |
+| Admin Dashboard | Filament 4 (Laravel package) | Rapid admin UI; Livewire 3 |
+| Database | MySQL 8.0+ | InnoDB ROW_FORMAT=DYNAMIC; standard relational |
+| Storage | Cloudflare R2 | S3-compatible; zero egress; local disk in dev |
 | CDN | Cloudflare | Widget bundle + config endpoint caching |
+| Build tooling | Vite 6 + Tailwind CSS 4 | Dashboard CSS; widget uses separate Vite config |
 
 ---
 
@@ -169,14 +170,14 @@ These events determine whether to build the AI tier.
 
 ## 11. Milestones
 
-| # | Name | Scope |
-|---|---|---|
-| M1 | Backend skeleton | Auth, project/pause/FAQ CRUD, config endpoint |
-| M2 | Embed widget | Shadow DOM player, pause/overlay/seek, config fetch, fallback |
-| M3 | Dashboard | Project + pause-point + FAQ editors, embed snippet generator |
-| M4 | Analytics | Event ingestion + per-project dashboard |
-| M5 | Pilot | Deploy on 3–4 client sites, collect engagement data, decide on AI tier |
-| M6 | Multi-video projects | Multiple videos per project; FAQs can answer across videos; player switches video src + seeks on tap |
+| # | Name | Status | Scope |
+|---|---|---|---|
+| M1 | Backend skeleton | **Done** | Auth, project/pause/FAQ CRUD, config endpoint |
+| M2 | Embed widget | **Done** | Shadow DOM player, pause/overlay/seek, config fetch, fallback |
+| M3 | Dashboard | **Done** | Project + pause-point + FAQ editors, embed snippet generator |
+| M4 | Analytics | **Done** | Event ingestion + per-project dashboard |
+| M5 | Pilot | Not started | Deploy on 3–4 client sites, collect engagement data, decide on AI tier |
+| M6 | Multi-video projects | Planned | Multiple videos per project; FAQs can answer across videos; player switches video src + seeks on tap |
 
 ---
 
