@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewire Video Bot — Widget Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f0f0f0; padding: 40px 20px; }
+    h1 { font-size: 18px; margin-bottom: 8px; color: #222; }
+    p  { font-size: 13px; color: #666; margin-bottom: 24px; }
+    .container { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+    .meta { padding: 16px 20px; border-top: 1px solid #eee; font-size: 12px; color: #888; }
+
+    /* Fallback test section */
+    .section { max-width: 720px; margin: 32px auto 0; }
+    .section h2 { font-size: 14px; color: #444; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Rewire Video Bot — Embed Widget Test</h1>
+  <p>
+    Verifies: config load, pause at 5 s, FAQ overlay, seek on tap, re-open button, analytics events.<br>
+    Change <code>data-project-id</code> or <code>data-api-url</code> to test other scenarios.
+  </p>
+
+  <!-- ✅ Happy path: real project -->
+  <div class="container">
+    <script
+      src="./bot.js"
+      data-project-id="1"
+      data-api-url="http://localhost/video-chat-bot/public"
+    ></script>
+    <div class="meta">Project ID 1 · pause at 5 s · accent #E84D2D · post-answer: return_to_pause</div>
+  </div>
+
+  <!-- 💬 Chatbot mode: set project 1's Display Mode → "Chat bubble" in /admin, then reload this page.
+       The inline container above will be empty; the round launcher appears fixed bottom-right. -->
+
+  <!-- ❌ Fallback test: bad project ID — widget should disappear gracefully -->
+  <div class="section">
+    <h2>Fallback test — bad project ID (widget should render nothing)</h2>
+    <div style="border:2px dashed #ccc;border-radius:8px;padding:12px;background:#fafafa">
+      <script
+        src="./bot.js"
+        data-project-id="99999"
+        data-api-url="http://localhost/video-chat-bot/public"
+      ></script>
+      <p style="font-size:12px;color:#aaa;margin:0">↑ empty = fallback working correctly</p>
+    </div>
+  </div>
+
+</body>
+</html>
